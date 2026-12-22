@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7dce8">
+<title>Road to ITB 2027 — Study Planner</title>
+<style>
+:root{--bg:#0b111b;--panel:#121c2a;--panel2:#172437;--ink:#e8edf4;--muted:#9ba9ba;--line:#28384b;--blue:#55a8ff;--blue2:#173c61;--white:#f4f7fb;--concrete:#c2cbd5;--green:#79c6a0}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#080e17,#101b2b 55%,#111827);color:var(--ink);font:15px/1.58 system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:780px;margin:auto;padding:18px 14px 44px}
+.hero{background:linear-gradient(125deg,#17283d,#101a29 60%,#1b3047);border:1px solid #30445b;border-radius:20px;padding:27px 22px;position:relative;overflow:hidden;box-shadow:0 18px 45px #0005}
+.hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#7eb6e51a 1px,transparent 1px),linear-gradient(90deg,#7eb6e51a 1px,transparent 1px);background-size:28px 28px;mask-image:linear-gradient(90deg,transparent,#000)}
+.hero:after{content:"⌁";position:absolute;right:17px;top:-48px;font-size:190px;color:#6aa9e51c;transform:rotate(-20deg)}
+.kicker{text-transform:uppercase;letter-spacing:.2em;font-size:10px;font-weight:800;color:#8bbbe9;position:relative}
+.hero h1{font-size:clamp(30px,8vw,47px);line-height:1.02;letter-spacing:-.045em;margin:11px 0 9px;color:#f4f7fb;position:relative}
+.hero p{margin:0;max-width:500px;color:#bdc9d8;position:relative}.pill{display:inline-block;margin-top:17px;background:#0b1725;border:1px solid #3d5c7b;padding:6px 11px;border-radius:5px;font-size:10px;font-weight:800;letter-spacing:.12em;color:#9bcaff;position:relative}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:13px 0}.stat,.panel{background:linear-gradient(150deg,#142132,#101925);border:1px solid var(--line);border-radius:15px;padding:14px;box-shadow:0 8px 24px #0002}.stat b{display:block;font-size:21px;color:var(--blue)}.stat span{font-size:11px;color:var(--muted)}
+nav{display:flex;gap:7px;overflow:auto;padding:4px 0 12px;scrollbar-width:none}nav button{white-space:nowrap;border:1px solid var(--line);background:#111c2a;border-radius:7px;padding:9px 13px;color:var(--muted);font-weight:700}nav button.active{background:#24517d;color:white;border-color:#397fba}
+section{display:none}section.active{display:block}.panel{margin:0 0 12px;padding:17px}.panel h2{font-size:21px;letter-spacing:-.02em;margin:0 0 8px;color:#f0f4fa}.panel h3{font-size:15px;margin:13px 0 5px;color:#dce6f2}.muted{color:var(--muted);font-size:13px}.notice{background:#14283b;border:1px solid #294b6a;border-radius:9px;padding:12px;font-size:13px;color:#c6d9eb}
+.progress{height:8px;background:#263343;border-radius:20px;overflow:hidden;margin:8px 0}.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#398bd2,#76c0ff);border-radius:20px;transition:width .2s}
+.task{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #263343}.task:last-child{border:0}.task input{accent-color:#55a8ff;width:18px;height:18px;margin-top:3px}.task label{flex:1}.task small{display:block;color:var(--muted);font-size:12px}.tag{font-size:10px;background:#1c3045;color:#9bcaff;padding:3px 7px;border-radius:4px;white-space:nowrap}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.sub{background:#111d2b;border:1px solid var(--line);border-radius:10px;padding:12px}.sub b{display:block;color:#eaf1f8}.sub small{color:var(--muted)}
+input[type=text],input[type=number],textarea,select{width:100%;padding:11px;border:1px solid #34465b;border-radius:8px;background:#0c1521;color:var(--ink);font:inherit;margin:5px 0 10px}input::placeholder,textarea::placeholder{color:#718096}textarea{min-height:85px;resize:vertical}.btn{border:1px solid #438bc8;background:#24649b;color:white;padding:11px 15px;border-radius:8px;font-weight:750;cursor:pointer}.btn.secondary{background:#1b2939;color:#c4d4e5;border-color:#354a60}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:1}.q{padding:12px;background:#101c2a;border:1px solid var(--line);border-radius:10px;margin:10px 0}.q label{display:block;margin:7px 0;font-size:14px}.q input{accent-color:#55a8ff}.feedback{font-weight:700;margin-top:8px}.week{border-left:3px solid #398bd2;padding:2px 0 4px 13px;margin:12px 0}.week b{color:#9bcaff}.footer{text-align:center;color:var(--muted);font-size:12px;padding:15px}
+@media(max-width:440px){.stats{gap:6px}.stat{padding:10px}.stat b{font-size:18px}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body><div class="wrap">
+<header class="hero">
+ <div class="kicker">DISCIPLINE BUILDS THE FUTURE</div>
+ <h1>ROAD TO<br>ARSITEKTUR ITB</h1>
+ <p>Study planner UTBK-SNBT 2027 — A focused preparation system for your next chapter.</p>
+ <span class="pill">TARGET: ITB · TRACK: ARCHITECTURE</span>
+</header>
+<div class="stats">
+ <div class="stat"><b id="doneCount">0</b><span>Tugas selesai</span></div>
+ <div class="stat"><b id="percent">0%</b><span>Progres checklist</span></div>
+ <div class="stat"><b>7</b><span>Subtes UTBK</span></div>
+</div>
+<nav>
+ <button class="active" data-tab="home">Beranda</button><button data-tab="plan">Jadwal</button><button data-tab="materi">Peta materi</button><button data-tab="quiz">Mini latihan</button><button data-tab="score">Evaluasi</button>
+</nav>
+<section id="home" class="active">
+ <div class="panel"><h2>Mulai dari sini</h2><p class="muted">Target awal: belajar konsisten 2–3 jam sehari. Kalau sedang padat, lakukan versi minimum 30 menit agar kebiasaan tetap terjaga.</p>
+ <div class="notice"><b>Catatan tanggal:</b> jadwal resmi UTBK-SNBT 2027 perlu dicek di kanal SNPMB. Tanggal tes belum dipasang di planner ini agar tidak memakai tanggal perkiraan sebagai informasi resmi.</div>
+ <h3>Checklist hari ini</h3><div id="todayTasks">
+ <div class="task"><input type="checkbox" class="check"><label>Review materi yang dipelajari sebelumnya<small>10–15 menit · aktifkan ingatan</small></label><span class="tag">Review</span></div>
+ <div class="task"><input type="checkbox" class="check"><label>Belajar satu konsep baru<small>45 menit · pahami, jangan menghafal saja</small></label><span class="tag">Materi</span></div>
+ <div class="task"><input type="checkbox" class="check"><label>Kerjakan latihan soal terarah<small>45 menit · catat alasan jawaban salah</small></label><span class="tag">Latihan</span></div>
+ <div class="task"><input type="checkbox" class="check"><label>Latihan literasi / membaca teks<small>25–30 menit</small></label><span class="tag">Literasi</span></div>
+ <div class="task"><input type="checkbox" class="check"><label>Tulis 1 hal yang sudah dipahami dan 1 hal yang belum<small>5–10 menit · buku evaluasi</small></label><span class="tag">Refleksi</span></div>
+ </div><div class="progress"><i id="bar"></i></div><p class="muted" id="progressText">Ayo mulai satu per satu.</p>
+ </div>
+ <div class="panel"><h2>Catatan untuk perjalananmu</h2><p>“Tidak perlu sempurna setiap hari. Tetap konsisten, evaluasi kesalahan, dan maju satu langkah setiap kali belajar. Proses hari ini sedang membangun masa depanmu.”</p><p class="muted">— keep showing up.</p></div>
+</section>
+<section id="plan">
+ <div class="panel"><h2>Ritme belajar mingguan</h2><p class="muted">Contoh jadwal fleksibel. Geser jamnya sesuai sekolah, istirahat, dan kegiatan lain.</p>
+ <div class="task"><label><b>Senin</b><small>Penalaran Umum + Pengetahuan Kuantitatif</small></label><span class="tag">2–3 jam</span></div>
+ <div class="task"><label><b>Selasa</b><small>Literasi Bahasa Indonesia + PBM</small></label><span class="tag">2–3 jam</span></div>
+ <div class="task"><label><b>Rabu</b><small>Penalaran Matematika + review rumus</small></label><span class="tag">2–3 jam</span></div>
+ <div class="task"><label><b>Kamis</b><small>Literasi Bahasa Inggris + PPU</small></label><span class="tag">2–3 jam</span></div>
+ <div class="task"><label><b>Jumat</b><small>Penalaran Umum + latihan campuran</small></label><span class="tag">2 jam</span></div>
+ <div class="task"><label><b>Sabtu</b><small>Mini tryout / set soal berbatas waktu + pembahasan</small></label><span class="tag">2–3 jam</span></div>
+ <div class="task"><label><b>Minggu</b><small>Review kesalahan, susun target pekan depan, istirahat</small></label><span class="tag">Ringan</span></div>
+ </div>
+ <div class="panel"><h2>Roadmap persiapan</h2>
+ <div class="week"><b>Fase 1 · Fondasi</b><p class="muted">Mulai dengan tes diagnostik. Pelajari konsep dasar ketujuh subtes, aritmetika, aljabar, logika, dan pemahaman teks. Buat daftar materi yang belum dikuasai.</p></div>
+ <div class="week"><b>Fase 2 · Penguatan</b><p class="muted">Latihan per topik dari mudah ke sedang. Biasakan membaca teks panjang, menafsirkan tabel/grafik, dan menuliskan langkah penyelesaian.</p></div>
+ <div class="week"><b>Fase 3 · Kecepatan dan strategi</b><p class="muted">Kerjakan set soal berbatas waktu. Tinjau akurasi, waktu per soal, dan pola kesalahan. Fokus pada dua subtes terlemah tanpa meninggalkan yang lain.</p></div>
+ <div class="week"><b>Fase 4 · Simulasi dan pemantapan</b><p class="muted">Ikuti tryout lengkap berkala, analisis skor, review catatan, dan jaga tidur. Sesuaikan intensitas dengan tanggal resmi UTBK.</p></div>
+ </div>
+</section>
+<section id="materi">
+ <div class="panel"><h2>Peta 7 subtes</h2><p class="muted">Gunakan ini sebagai daftar cakupan belajar. Prioritas awal ditentukan dari hasil diagnostik, bukan asumsi.</p>
+ <div class="grid">
+ <div class="sub"><b>Penalaran Umum (PU)</b><small>Logika, analisis argumen, pola, kesimpulan, penalaran induktif-deduktif.</small></div>
+ <div class="sub"><b>Pengetahuan & Pemahaman Umum (PPU)</b><small>Makna kata, konteks, hubungan antarkalimat, pengetahuan kebahasaan.</small></div>
+ <div class="sub"><b>Pemahaman Bacaan & Menulis (PBM)</b><small>Ide pokok, simpulan, kalimat efektif, kepaduan, penyuntingan teks.</small></div>
+ <div class="sub"><b>Pengetahuan Kuantitatif (PK)</b><small>Bilangan, operasi, rasio, aljabar, geometri, statistika, peluang.</small></div>
+ <div class="sub"><b>Literasi Bahasa Indonesia</b><small>Memahami, mengevaluasi, dan menggunakan informasi dalam teks.</small></div>
+ <div class="sub"><b>Literasi Bahasa Inggris</b><small>Main idea, inference, vocabulary in context, purpose, detail.</small></div>
+ <div class="sub"><b>Penalaran Matematika</b><small>Masalah kontekstual, model matematika, data, fungsi, geometri, peluang.</small></div>
+ </div>
+ <h3>Urutan belajar matematika dari dasar</h3>
+ <ol class="muted"><li>Operasi bilangan, pecahan, persen, rasio</li><li>Pangkat, akar, dan bentuk aljabar</li><li>Persamaan, pertidaksamaan, dan fungsi</li><li>Perbandingan, pola, dan pemodelan</li><li>Geometri dan pengukuran</li><li>Statistika, tabel, grafik, dan peluang</li><li>Soal cerita dan penalaran matematika</li></ol>
+ <div class="notice">Daftar ini adalah peta belajar praktis, bukan klaim kisi-kisi resmi atau daftar soal yang pasti keluar. Cocokkan dengan kerangka UTBK 2027 dari SNPMB saat diterbitkan.</div>
+ </div>
+</section>
+<section id="quiz">
+ <div class="panel"><h2>Mini latihan diagnostik</h2><p class="muted">Contoh soal pemanasan untuk mengukur cara berpikir. Ini bukan soal resmi UTBK.</p>
+ <div class="q"><b>1. Pengetahuan Kuantitatif</b><p>Harga sebuah buku Rp80.000 mendapat diskon 15%. Berapa harga setelah diskon?</p>
+ <label><input type="radio" name="q1" value="a"> A. Rp64.000</label><label><input type="radio" name="q1" value="b"> B. Rp68.000</label><label><input type="radio" name="q1" value="c"> C. Rp72.000</label><label><input type="radio" name="q1" value="d"> D. Rp74.000</label><div id="f1" class="feedback"></div></div>
+ <div class="q"><b>2. Penalaran Umum</b><p>Semua peserta yang lolos tahap administrasi mengikuti tes. Rani lolos tahap administrasi. Kesimpulan yang tepat adalah…</p>
+ <label><input type="radio" name="q2" value="a"> A. Rani pasti lolos seleksi akhir</label><label><input type="radio" name="q2" value="b"> B. Rani mengikuti tes</label><label><input type="radio" name="q2" value="c"> C. Semua peserta bernama Rani</label><label><input type="radio" name="q2" value="d"> D. Rani tidak mengikuti tes</label><div id="f2" class="feedback"></div></div>
+ <div class="q"><b>3. Literasi</b><p>“Ruang terbuka hijau membantu menurunkan suhu kawasan dan menyediakan ruang interaksi warga.” Gagasan utama kalimat tersebut adalah…</p>
+ <label><input type="radio" name="q3" value="a"> A. Warga membutuhkan tempat tinggal</label><label><input type="radio" name="q3" value="b"> B. Suhu kawasan selalu meningkat</label><label><input type="radio" name="q3" value="c"> C. Manfaat ruang terbuka hijau bagi lingkungan dan warga</label><label><input type="radio" name="q3" value="d"> D. Semua kawasan harus memiliki gedung tinggi</label><div id="f3" class="feedback"></div></div>
+ <button class="btn" onclick="gradeQuiz()">Periksa jawaban</button><div id="quizTotal" class="feedback"></div>
+ </div>
+</section>
+<section id="score">
+ <div class="panel"><h2>Catatan tryout & evaluasi</h2><p class="muted">Masukkan hasil tryout dari platform yang digunakan. Catat skor apa adanya; jangan membandingkan hasil dari platform berbeda seolah skalanya selalu sama.</p>
+ <label for="date">Tanggal latihan / tryout</label><input id="date" type="text" placeholder="Contoh: 12 Januari">
+ <label for="source">Sumber tryout</label><input id="source" type="text" placeholder="Nama platform / latihan mandiri">
+ <div class="grid">
+ <div><label>PU</label><input type="number" min="0" max="1000" id="s1" placeholder="Skor"></div><div><label>PPU</label><input type="number" min="0" max="1000" id="s2" placeholder="Skor"></div>
+ <div><label>PBM</label><input type="number" min="0" max="1000" id="s3" placeholder="Skor"></div><div><label>PK</label><input type="number" min="0" max="1000" id="s4" placeholder="Skor"></div>
+ <div><label>Literasi Indonesia</label><input type="number" min="0" max="1000" id="s5" placeholder="Skor"></div><div><label>Literasi Inggris</label><input type="number" min="0" max="1000" id="s6" placeholder="Skor"></div>
+ <div><label>Penalaran Matematika</label><input type="number" min="0" max="1000" id="s7" placeholder="Skor"></div>
+ </div>
+ <label for="mistake">Kesalahan yang paling sering terjadi</label><textarea id="mistake" placeholder="Contoh: terburu-buru membaca, salah memahami grafik, kehabisan waktu..."></textarea>
+ <label for="next">Fokus perbaikan berikutnya</label><textarea id="next" placeholder="Tuliskan 1–3 hal yang akan diperbaiki."></textarea>
+ <button class="btn" onclick="saveScore()">Simpan catatan</button> <button class="btn secondary" onclick="showScores()">Lihat riwayat</button>
+ <div id="saved" class="muted"></div><div id="history"></div>
+ </div>
+</section>
+<div class="footer">BUILT FOR CONSISTENCY · DESIGNED FOR THE NEXT CHAPTER<br>Periksa jadwal, ketentuan, dan informasi resmi di <b>snpmb.id</b> dan laman penerimaan ITB.</div>
+</div>
+<script>
+const checks=[...document.querySelectorAll('.check')];
+function update(){let n=checks.filter(x=>x.checked).length,p=Math.round(n/checks.length*100);document.getElementById('doneCount').textContent=n;document.getElementById('percent').textContent=p+'%';document.getElementById('bar').style.width=p+'%';document.getElementById('progressText').textContent=p===100?'Checklist hari ini selesai. Keren!':`${n} dari ${checks.length} kegiatan selesai.`;localStorage.setItem('itbChecks',JSON.stringify(checks.map(x=>x.checked)))}
+try{let old=JSON.parse(localStorage.getItem('itbChecks')||'[]');checks.forEach((x,i)=>x.checked=!!old[i])}catch(e){}checks.forEach(x=>x.addEventListener('change',update));update();
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));document.querySelectorAll('section').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.tab).classList.add('active')}));
+function gradeQuiz(){let ans={q1:'b',q2:'b',q3:'c'},exp={q1:'Benar. Diskon 15% × Rp80.000 = Rp12.000, sehingga harga akhirnya Rp68.000.',q2:'Benar. Karena Rani lolos administrasi, ia mengikuti tes. Tidak ada informasi bahwa ia pasti lolos akhir.',q3:'Benar. Kalimat menyebut dua manfaat ruang terbuka hijau.'};let score=0;Object.keys(ans).forEach((q,i)=>{let v=document.querySelector(`input[name="${q}"]:checked`);let el=document.getElementById('f'+(i+1));if(v&&v.value===ans[q]){score++;el.textContent='✓ '+exp[q];el.style.color='#43856b'}else{el.textContent='Belum tepat. '+exp[q];el.style.color='#a45e7b'}});document.getElementById('quizTotal').textContent=`Skor pemanasan: ${score}/3. Pelajari pembahasannya, lalu coba lagi!`}
+function getHistory(){try{return JSON.parse(localStorage.getItem('itbScores')||'[]')}catch(e){return []}}
+function saveScore(){let entry={date:document.getElementById('date').value,source:document.getElementById('source').value,scores:Array.from({length:7},(_,i)=>document.getElementById('s'+(i+1)).value),mistake:document.getElementById('mistake').value,next:document.getElementById('next').value};let h=getHistory();h.unshift(entry);localStorage.setItem('itbScores',JSON.stringify(h));document.getElementById('saved').textContent='Catatan tersimpan di perangkat ini.';showScores()}
+function showScores(){let h=getHistory();document.getElementById('history').innerHTML=h.length?'<h3>Riwayat catatan</h3>'+h.map(x=>`<div class="q"><b>${escapeHtml(x.date||'Tanpa tanggal')} · ${escapeHtml(x.source||'Latihan')}</b><p class="muted">Skor PU/PPU/PBM/PK/BI/BE/PM: ${x.scores.map(v=>escapeHtml(v||'–')).join(' / ')}</p><p>${escapeHtml(x.mistake||'')}</p><small>Fokus berikutnya: ${escapeHtml(x.next||'–')}</small></div>`).join(''):'<p class="muted">Belum ada catatan tersimpan.</p>'}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+</script></body></html>
